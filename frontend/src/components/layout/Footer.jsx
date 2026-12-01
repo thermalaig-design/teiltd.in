@@ -44,10 +44,10 @@ export default function Footer() {
         <Reveal as="div" variant="up" staggerIndex={FOOTER_SECTIONS.length + 1} className="flex flex-col gap-[10px] text-[13.5px] text-sub">
           <div className="font-bold text-ink mb-[4px]">Support</div>
           <a href={`mailto:${CONTACT.supportEmail}`} className="text-inherit hover:text-gold-2 [transition:color_0.2s] break-all">
-            {CONTACT.supportEmail}
+            Email: {CONTACT.supportEmail}
           </a>
           <a href={CONTACT.phoneNumberTel} className="text-inherit hover:text-gold-2 [transition:color_0.2s]">
-            Phone {CONTACT.phoneNumberDisplay}
+            Phone: {CONTACT.phoneNumberDisplay}
           </a>
           <div className="flex gap-[8px] mt-[6px]">
             <ExternalLink href={EXTERNAL_LINKS.userLogin} newTab={false} className={cn(link, tag, "whitespace-nowrap")}>

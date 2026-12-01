@@ -14,6 +14,26 @@ const isActive = (item) => (item.status ?? 'active').toLowerCase() === 'active';
  */
 const cleanName = (name) => name.replace(/\s*[-–]\s*(yearly|monthly|annual|quarterly)\s*plan\s*$/i, '').trim();
 
+/** Drops repeated feature rows (same name + value), e.g. "Gallery: Included" twice. */
+function uniqueFeatures(features) {
+  const seen = new Set();
+  return features.filter((f) => {
+    const key = `${String(f.attribute_name).trim().toLowerCase()}|${String(f.value).trim().toLowerCase()}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+/** Uses the stored discounted price; if it is missing/0, derives it from MRP and discount %. */
+function finalPrice(price) {
+  const stored = num(price.price_after_discount);
+  if (stored > 0) return stored;
+  const mrp = num(price.mrp);
+  const pct = num(price.discount_pct);
+  return Math.round(mrp * (1 - pct / 100));
+}
+
 function toPlan(product) {
   const price = product.prices?.find(isActive);
   if (!price) return null;
@@ -23,10 +43,10 @@ function toPlan(product) {
     name: cleanName(product.product_name),
     mrp: num(price.mrp),
     discountPct: num(price.discount_pct),
-    price: num(price.price_after_discount),
+    price: finalPrice(price),
     gstPct: num(price.gst_pct),
     billingType: String(price.billing_type || '').toLowerCase(),
-    features: (product.attribute_values ?? []).filter(isActive),
+    features: uniqueFeatures((product.attribute_values ?? []).filter(isActive)),
   };
 }
 

@@ -8,4 +8,5 @@ export const NAV_ITEMS = [
   { label: 'About', sectionId: 'about' },
   { label: 'Pricing', sectionId: 'plans' },
   { label: 'Contact', sectionId: 'contact' },
+  { label: 'Support', sectionId: 'support' },
 ];

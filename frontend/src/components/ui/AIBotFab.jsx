@@ -9,7 +9,7 @@ export default function AIBotFab() {
   return (
     <ExternalLink
       href={EXTERNAL_LINKS.aiBot}
-      aria-label="Open AI Assistant"
+      aria-label="Chat with us on WhatsApp"
       className={cn(link, 'mobile:right-[12px]! mobile:w-[52px]! mobile:h-[52px]! fixed right-[36px] top-[50%] [transform:translateY(-50%)] z-[50] w-[56px] h-[56px] rounded-[50%] bg-[#0a0804] border border-line-2 flex items-center justify-center [box-shadow:0_10px_30px_rgba(232,184,75,0.35)] overflow-hidden p-[5px]')}
     >
       <img

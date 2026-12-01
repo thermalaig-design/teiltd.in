@@ -3,6 +3,7 @@ import { AppButton, Aurora, CascadeHeading, Reveal } from '@/components/ui';
 import { CONTACT } from '@/lib/config/constants';
 import { EXTERNAL_LINKS } from '@/lib/config/links';
 import { normalizeIndianMobile, validateLaunchAppForm } from '@/lib/utils/validation';
+import SupportBlock from './SupportBlock';
 import { Phone } from "lucide-react";
 import { autofill, card, cn, container, eyebrow, fieldError, glow, grid2, input, inputError, pulse, sectionTight, stepNum, tag } from '@/lib/styles';
 
@@ -82,6 +83,9 @@ export default function LaunchAppSection() {
       <div
         className={cn(glow, 'w-[700px] h-[400px] bg-[radial-gradient(ellipse,rgba(232,184,75,0.14),transparent_70%)] top-[-100px] left-[30%]')}
       />
+      <div className={cn(container, 'relative z-[2] mb-[48px]')}>
+        <SupportBlock />
+      </div>
       <div
         className={cn(container, grid2, 'relative z-[2] grid grid-cols-[1fr_1fr] gap-[64px] items-center')}
       >

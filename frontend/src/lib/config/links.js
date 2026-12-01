@@ -16,7 +16,10 @@ export const EXTERNAL_LINKS = {
   youtube: 'https://youtube.com/@setuconnect?si=0Rl7dRqogK06J5bY',
   watchDemo: 'https://youtu.be/Z_WIYiVoWIo?si=3aGQl-3E0oDIHMY4',
   /** Placeholder — swap for the real AI assistant destination once it exists. */
-  aiBot: 'https://chatgpt.com/g/g-6a62b9836ff48191acad37b7641af69b-setu-sales-guide-assistant',
+  aiBot: 'https://wa.me/918447247138',
+  /** TODO: set the live Privacy Policy / Terms URLs (footer links). */
+  privacyPolicy: 'https://app-test.teiltd.in/privacy-policy',
+  terms: 'https://www.teiltd.in/terms',
 };
 
 export const SOLUTION_VIDEO_LINKS = {

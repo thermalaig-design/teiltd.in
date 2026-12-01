@@ -1,4 +1,5 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import { scrollToSection } from '@/lib/utils/navigation';
 import { AIBotFab, CursorSpark, GoldLine, ScrollProgress, ScrollToTop } from '@/components/ui';
 import { Footer, Navbar } from '@/components/layout';
 import {
@@ -20,6 +21,17 @@ export default function Home() {
   const rootRef = useRef(null);
   useHeroTilt();
   useOffscreenPause(rootRef);
+
+  // Deep links like /#support or /#contact: the sections render client-side, so the
+  // browser's own anchor jump has nothing to land on yet. Scroll once mounted (and again
+  // after layout settles, since plans/images above can shift the page).
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const t1 = setTimeout(() => scrollToSection(id), 100);
+    const t2 = setTimeout(() => scrollToSection(id), 900);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, []);
 
   return (
     // overflow-x-clip (not overflow-hidden) keeps wide glows from adding a horizontal

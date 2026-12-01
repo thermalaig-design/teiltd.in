@@ -25,6 +25,9 @@ const FOOTER_COMPANY_ITEMS = [
   { label: 'Pricing', sectionId: 'plans' },
   // { label: 'Live Trusts', sectionId: 'live-platforms' }, // section hidden for now
   { label: 'Contact', sectionId: 'contact' },
+  { label: 'Support', sectionId: 'support' },
+  { label: 'Privacy Policy', href: EXTERNAL_LINKS.privacyPolicy, external: true },
+  { label: 'Terms & Conditions', href: EXTERNAL_LINKS.terms, external: true },
 ];
 
 const FOOTER_PANEL_ITEMS = [{ label: 'Investor Panel', href: EXTERNAL_LINKS.investorPanel, external: true }];

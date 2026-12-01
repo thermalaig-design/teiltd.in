@@ -10,8 +10,10 @@ const plain = (n) => n;
 export function useCountUp(to, suffix = '', duration = 1200, format = plain) {
   const ref = useRef(null);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Reduced-motion users skip the tween and see the final value straight away.
-  const [value, setValue] = useState(reduced ? `${format(to)}${suffix}` : `${format(0)}${suffix}`);
+  // Always start at the FINAL value, so the right number shows even if the animation
+  // never runs (no IntersectionObserver, hidden tab, reduced motion, no JS timers).
+  // The tween below only replays 0 -> final once the element scrolls into view.
+  const [value, setValue] = useState(`${format(to)}${suffix}`);
   const formatRef = useRef(format);
   formatRef.current = format;
 
@@ -24,10 +26,16 @@ export function useCountUp(to, suffix = '', duration = 1200, format = plain) {
       return;
     }
 
+    if (typeof IntersectionObserver === 'undefined') {
+      setValue(`${formatRef.current(to)}${suffix}`);
+      return;
+    }
+
     let frame = 0;
     const io = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting) {
         let start = null;
+        setValue(`${formatRef.current(0)}${suffix}`);
         const step = (t) => {
           if (start === null) start = t;
           const p = Math.min((t - start) / duration, 1);
@@ -43,6 +51,8 @@ export function useCountUp(to, suffix = '', duration = 1200, format = plain) {
     return () => {
       io.disconnect();
       cancelAnimationFrame(frame);
+      // Leave the final number on screen if the effect re-runs or is cut short.
+      setValue(`${formatRef.current(to)}${suffix}`);
     };
   }, [to, suffix, duration, reduced]);
 
